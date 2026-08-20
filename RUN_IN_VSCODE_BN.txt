@@ -1,0 +1,80 @@
+Dream Space IT E-commerce — VS Code-এ Run করার নিয়ম
+===================================================
+
+প্রথমে MongoDB চালু থাকতে হবে। Local MongoDB অথবা MongoDB Atlas ব্যবহার করতে পারবেন।
+
+1) Backend চালু করুন
+--------------------
+VS Code Terminal 1:
+
+cd backend
+copy .env.example .env
+npm install
+
+.env ফাইলে MONGODB_URI এবং JWT_SECRET ঠিক করুন।
+তারপর:
+
+npm run seed
+npm run dev
+
+Backend URL:
+http://localhost:5000
+API URL:
+http://localhost:5000/api
+
+Default Admin:
+Email: admin@dreamspaceit.com
+Password: Admin@12345
+
+Production-এ অবশ্যই password পরিবর্তন করবেন।
+
+2) Frontend চালু করুন
+---------------------
+VS Code Terminal 2:
+
+cd frontend
+copy .env.example .env.local
+npm install
+npm run dev
+
+Frontend:
+http://localhost:3000
+
+Admin Panel:
+http://localhost:3000/admin/login
+
+3) Website Settings
+-------------------
+Admin → Website Settings থেকে edit করা যাবে:
+- Website Name
+- Phone
+- WhatsApp
+- Email
+- Business Address
+- Facebook
+- Inside Dhaka Delivery Charge
+- Outside Dhaka Delivery Charge
+- bKash Number
+- Nagad Number
+- Payment method enable/disable
+- Homepage Hero Title / Description
+
+Default Contact:
+Phone: 01863840408
+WhatsApp: 01863840408
+Email: dreamspaceit.official@gmail.com
+Address: Rupganj, Narayanganj
+Facebook: https://facebook.com/dreamspaceit
+
+Delivery:
+Inside Dhaka: ৳100
+Outside Dhaka: ৳150
+
+4) Product Image Upload
+-----------------------
+Cloudinary ব্যবহার করতে backend/.env-এ দিন:
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+তারপর Admin → Add/Edit Product থেকে image upload করা যাবে।

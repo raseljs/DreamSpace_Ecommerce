@@ -1,0 +1,49 @@
+Dream Space IT - Backend DB Run Fix
+===================================
+
+Error fixed:
+MONGODB_URI is not configured
+
+Why it happened:
+The project included .env.example, but Node.js reads .env by default.
+If MONGODB_URI is not present in backend/.env, the backend stops.
+
+This fixed version:
+1. Explicitly loads backend/.env from server.js.
+2. Uses direct mongoose.connect() in server.js (same style as the GitHub example).
+3. Has local MongoDB fallback:
+   mongodb://127.0.0.1:27017/dreamspaceit_ecommerce
+4. Keeps Vercel/serverless DB connection support in src/db.js.
+
+LOCAL RUN
+---------
+1. Install MongoDB Community Server if you want local MongoDB.
+2. Make sure the MongoDB service is running.
+3. Open VS Code terminal in backend folder:
+
+   npm install
+   npm run dev
+
+Expected output:
+MongoDB connected successfully
+Dream Space IT API running on http://localhost:5000
+
+Then frontend:
+   cd ../frontend
+   npm install
+   npm run dev
+
+Open:
+http://localhost:3000
+
+IF USING MONGODB ATLAS
+----------------------
+Replace backend/.env MONGODB_URI with your complete Atlas URI.
+Do NOT edit only .env.example.
+Do NOT commit .env to GitHub.
+
+VERCEL
+------
+For Vercel backend deployment, add MONGODB_URI, JWT_SECRET and Cloudinary values
+inside Vercel Project > Settings > Environment Variables.
+Local 127.0.0.1 MongoDB cannot be reached from Vercel.

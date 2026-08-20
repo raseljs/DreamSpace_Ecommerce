@@ -1,0 +1,1 @@
+const mongoose=require('mongoose');const schema=new mongoose.Schema({name:{type:String,required:true,unique:true,trim:true},slug:{type:String,required:true,unique:true},logo:String,active:{type:Boolean,default:true}},{timestamps:true});module.exports=mongoose.models.Brand||mongoose.model('Brand',schema);

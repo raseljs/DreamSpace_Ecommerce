@@ -1,0 +1,1 @@
+'use client';import {useRouter} from 'next/navigation';import AdminShell from '@/components/AdminShell';import ProductForm from '@/components/ProductForm';export default function NewProduct(){const r=useRouter();return <AdminShell title="Add Product"><div className="admin-card"><ProductForm onSaved={()=>setTimeout(()=>r.push('/admin/products'),700)}/></div></AdminShell>}

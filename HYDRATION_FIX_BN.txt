@@ -1,0 +1,13 @@
+Dream Space IT - Hydration Warning Fix
+
+1. app/layout.js এ html এবং body-তে suppressHydrationWarning যোগ করা হয়েছে।
+2. Product details page-এ render-এর সময় window.location.href সরাসরি ব্যবহার বাদ দিয়ে mount হওয়ার পরে currentUrl state-এ নেওয়া হয়েছে।
+3. Screenshot-এর geoip.maxmind.com ERR_BLOCKED_BY_CLIENT এবং DonationPopup website source code-এর অংশ নয়। এগুলো browser extension/ad blocker দ্বারা inject হওয়া request/script।
+
+Browser test:
+- Chrome Incognito window খুলুন
+- Extensions Incognito-তে disabled রাখুন
+- http://localhost:3000 খুলুন
+- DevTools Console check করুন
+
+তারপর normal Chrome-এ extension এক এক করে disable করে culprit extension খুঁজে বের করুন।

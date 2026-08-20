@@ -1,0 +1,43 @@
+Dream Space IT E-commerce — Vercel Deployment
+==============================================
+
+এই project-এ frontend এবং backend আলাদা folder, তাই Vercel-এ 2টি project create করবেন।
+
+A) Backend Vercel Project
+-------------------------
+Root Directory: backend
+
+Environment Variables:
+MONGODB_URI=<MongoDB Atlas URI>
+JWT_SECRET=<long random secret>
+FRONTEND_URL=https://YOUR-FRONTEND.vercel.app
+ADMIN_NAME=Dream Space IT Admin
+ADMIN_EMAIL=admin@dreamspaceit.com
+ADMIN_PASSWORD=<strong password>
+ADMIN_PHONE=01863840408
+
+Cloudinary ব্যবহার করলে:
+CLOUDINARY_CLOUD_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_API_SECRET=
+
+Deploy করার পর backend URL কপি করুন। Example:
+https://dreamspaceit-api.vercel.app
+
+B) Frontend Vercel Project
+--------------------------
+Root Directory: frontend
+
+Environment Variable:
+NEXT_PUBLIC_API_URL=https://YOUR-BACKEND.vercel.app/api
+
+Deploy করুন।
+
+C) Backend FRONTEND_URL Update
+------------------------------
+Frontend final URL পাওয়ার পর backend project-এর FRONTEND_URL-এ সেই exact URL দিন এবং backend redeploy করুন।
+
+Important:
+- Vercel-এ local MongoDB ব্যবহার করা যাবে না; MongoDB Atlas ব্যবহার করুন।
+- Production admin password অবশ্যই default password থেকে পরিবর্তন করুন।
+- bKash/Nagad receiving number Admin → Website Settings থেকে set করুন।

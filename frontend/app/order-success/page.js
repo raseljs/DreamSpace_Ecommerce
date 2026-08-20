@@ -1,0 +1,3 @@
+'use client';
+import Link from 'next/link'; import { CheckCircle2 } from 'lucide-react'; import { useEffect,useState } from 'react';
+export default function Success(){const [order,setOrder]=useState('');useEffect(()=>{setOrder(new URLSearchParams(window.location.search).get('order')||'')},[]);return <section className="section"><div className="shell empty"><CheckCircle2 size={64} color="#0fa875"/><h2>Order placed successfully</h2><p>Your order number is <b>{order}</b>. Save it for tracking.</p><div style={{display:'flex',justifyContent:'center',gap:10}}><Link href={`/track-order?order=${encodeURIComponent(order)}`} className="ghost-btn">Track Order</Link><Link href="/shop" className="ghost-btn">Continue Shopping</Link></div></div></section>}
