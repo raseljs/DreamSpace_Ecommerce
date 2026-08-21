@@ -37,6 +37,14 @@ npm install
 npm run dev
 ```
 
+## 📸 Project Screenshots
+
+### Frontend
+![Frontend](./demo/frontend.png)
+
+### Admin Dashboard
+![Admin Dashboard](./demo/admin.png)
+
 Open `http://localhost:3000`
 
 ### Default admin after seed
